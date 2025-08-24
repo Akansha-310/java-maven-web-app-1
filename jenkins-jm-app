@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven 3.8.6' // Match with Jenkins tool configuration
+        jdk 'JDK 17'        // Match with Jenkins tool configuration
+    }
+
+    stages {
+        stage('Clone') {
+            steps {
+                git url: 'https://github.com/your-org/your-repo.git', branch: 'main'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'mvn clean install'
+            }
+        }
+
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+            }
+        }
+    }
+}
+
